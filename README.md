@@ -27,3 +27,15 @@ I intentionally kept the out-of-the-box Laravel structure. Here’s why:
     - Start simple; as the domain grows, introduce `app/Services`, modules, or bounded contexts without breaking the fundamentals.
 
 **Summary:** Sticking to Laravel’s default layout maximizes clarity and delivery speed today, reduces integration risk, and preserves a clean path to scale tomorrow.
+
+## Setup Instructions:
+
+Start the project by running:
+```bash
+./init.sh
+```
+To access the container environment, use: 
+```bash
+docker compose exec app bash
+```
+
