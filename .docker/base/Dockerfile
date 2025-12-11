@@ -45,9 +45,3 @@ RUN apt-get update \
 # Copy PHP configuration
 COPY ./.docker/base/php.ini "/${PHP_INI_DIR}/php.ini"
 COPY ./.docker/base/conf.d "/${PHP_INI_DIR}/conf.d"
-
-RUN curl -fsSL https://deb.nodesource.com/setup_23.x | bash - && \
-    apt-get install -y nodejs && \
-    npm install -g npm && \
-    npm install -g puppeteer
-

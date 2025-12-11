@@ -10,7 +10,7 @@ FROM php:8.4-fpm
 
 # Update dependencies
 RUN apt-get update \
-# Install Zip
+# Install Zip \
     && apt-get install -y libzip-dev zip && docker-php-ext-install zip \
 # Install Git
     && apt-get install -y git \
@@ -41,16 +41,8 @@ RUN apt-get update \
     && docker-php-ext-enable pcntl \
 # Install OPcache extension
     && docker-php-ext-install opcache \
-# Install Xdebug
-    && pecl install xdebug \
-    && docker-php-ext-enable xdebug \
 # Clean up the apt cache
     && rm -rf /var/lib/apt/lists/*
-
-RUN curl -fsSL https://deb.nodesource.com/setup_23.x | bash - && \
-    apt-get install -y nodejs && \
-    npm install -g npm && \
-    npm install -g puppeteer
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
@@ -58,7 +50,6 @@ COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 # Copy PHP configurations
 COPY --from=base "/${PHP_INI_DIR}/php.ini" "/${PHP_INI_DIR}/php.ini"
 COPY --from=base "/${PHP_INI_DIR}/conf.d" "/${PHP_INI_DIR}/conf.d"
-COPY ./.docker/app/conf.d "/${PHP_INI_DIR}/conf.d"
 
 # Set up the working directory
 WORKDIR /var/www/html

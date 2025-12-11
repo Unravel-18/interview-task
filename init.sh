@@ -7,7 +7,7 @@ docker compose build
 docker compose up -d
 docker compose exec app composer install
 
-chmod -R 755 storage
-chmod -R 755 bootstrap
-chown -R www-data:www-data storage
-chown -R www-data:www-data bootstrap
+sudo chmod -R 755 storage
+sudo chmod -R 755 bootstrap
+sudo chown -R www-data:www-data storage
+sudo chown -R www-data:www-data bootstrap

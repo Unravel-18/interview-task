@@ -27,7 +27,6 @@ services:
       - postgres
       - postgres-testing
       - redis
-      - mailhog
     extra_hosts:
       - "host.docker.internal:host-gateway"
     networks:
@@ -45,7 +44,6 @@ services:
     links:
       - postgres
       - redis
-      - mailhog
     networks:
       - api
 
@@ -87,14 +85,6 @@ services:
       - redis:/data
     ports:
       - "6379:6379"
-    networks:
-      - api
-
-  mailhog:
-    build:
-      dockerfile: .docker/mailhog/Dockerfile
-    ports:
-      - "8025:8025"
     networks:
       - api
 
